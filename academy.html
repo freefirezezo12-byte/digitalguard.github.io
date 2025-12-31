@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>أكاديمية الوعي الرقمي - Digital Guard</title>
+
+  <style>
+    :root{
+      --bg:#f4f6f8;
+      --card:#ffffff;
+      --text:#0b3c5d;
+      --muted:#6b7280;
+      --brand:#0b3c5d;
+      --accent:#ff9800;
+      --border:#e5e7eb;
+      --soft:#fafafa;
+      --danger:#c0392b;
+    }
+    *{ box-sizing:border-box; }
+
+    body{
+      font-family: Arial, sans-serif;
+      direction: rtl;
+      background: var(--bg);
+      margin:0;
+      color:#111;
+      text-align:center;
+    }
+
+    header{
+      background: linear-gradient(135deg, #0b3c5d, #0a3d62);
+      color:#fff;
+      padding:26px 18px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.10);
+      position: sticky;
+      top:0;
+      z-index:5;
+    }
+    header h1{ margin:0; font-size: 22px; }
+    header p{ margin:8px 0 0; opacity:.92; }
+
+    .wrap{
+      width:min(1100px, 92%);
+      margin: 16px auto 30px;
+    }
+
+    .topbar{
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top: 14px;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:10px 12px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid var(--border);
+      color:var(--text);
+      font-weight:bold;
+    }
+
+    .btn{
+      padding:10px 14px;
+      border:none;
+      cursor:pointer;
+      border-radius:14px;
+      font-weight:bold;
+      transition:.15s;
+    }
+    .btn:hover{ transform: translateY(-1px); opacity:.98; }
+    .btn:active{ transform: translateY(0px); opacity:.95; }
+
+    .btn-accent{ background: var(--accent); color:#111; box-shadow: 0 8px 18px rgba(0,0,0,0.06); }
+    .btn-ghost{ background:#fff; color:var(--text); border:1px solid var(--border); }
+    .btn-brand{ background: var(--brand); color:#fff; }
+
+    .panel{
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius:18px;
+      padding:16px;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.06);
+      text-align:right;
+      margin-top: 14px;
+    }
+
+    .counterRow{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      gap:12px;
+    }
+
+    .counter{
+      font-weight:bold;
+      color:var(--text);
+      line-height:1.8;
+    }
+
+    .controls{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    input[type="text"], select{
+      padding:12px 12px;
+      border:1px solid var(--border);
+      border-radius:14px;
+      outline:none;
+      background:#fff;
+      min-width: 230px;
+      max-width: 100%;
+    }
+    input[type="text"]:focus, select:focus{
+      border-color:#cbd5e1;
+      box-shadow: 0 0 0 4px rgba(255,152,0,0.15);
+    }
+
+    .sections{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+      margin-top:16px;
+    }
+    @media (max-width: 900px){
+      .sections{ grid-template-columns: 1fr; }
+    }
+
+    .sectionTitle{
+      margin:0 0 10px;
+      text-align:center;
+      color:var(--text);
+      font-size: 18px;
+    }
+
+    .hint{
+      margin:0 0 12px;
+      text-align:center;
+      color:var(--muted);
+      font-size: 13px;
+      line-height:1.6;
+    }
+
+    /* Cards grid */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap:12px;
+    }
+
+    .card{
+      background: var(--soft);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:12px;
+      text-align:center;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.03);
+      position: relative;
+      overflow:hidden;
+    }
+
+    .card b{
+      display:block;
+      color:var(--text);
+      font-size: 15px;
+      margin-bottom:10px;
+      line-height:1.4;
+    }
+
+    .thumb{
+      width:100%;
+      height: 170px;
+      object-fit: contain;
+      background:#fff;
+      border-radius:14px;
+      border:1px solid #eef2f7;
+      cursor: zoom-in;
+    }
+
+    .small{
+      color:var(--muted);
+      font-size: 12.5px;
+      margin-top: 10px;
+      line-height: 1.6;
+      word-break: break-word;
+      direction:ltr;
+      text-align:center;
+    }
+
+    .missing{
+      display:none;
+      margin-top:10px;
+      color:var(--danger);
+      font-weight:bold;
+      font-size: 13px;
+    }
+
+    /* PDF list */
+    .list{
+      display:flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .item{
+      background: var(--soft);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:12px 14px;
+      display:flex;
+      align-items:center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align:right;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.03);
+    }
+
+    .pdfTitle{
+      font-weight:bold;
+      color:var(--text);
+      line-height:1.5;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size: 12.5px;
+      margin-top:4px;
+      direction:ltr;
+      text-align:left;
+      word-break: break-word;
+    }
+
+    .tag{
+      display:inline-block;
+      background:#eaf2ff;
+      color:var(--text);
+      padding:5px 10px;
+      border-radius:999px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-inline-start: 8px;
+      border:1px solid #dbeafe;
+    }
+
+    .empty{
+      text-align:center;
+      padding:16px;
+      color:var(--muted);
+      background:#fff;
+      border:1px dashed #d1d5db;
+      border-radius:16px;
+    }
+
+    /* Modal */
+    .modal{
+      position:fixed;
+      inset:0;
+      background: rgba(0,0,0,0.55);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      z-index: 999;
+      padding:16px;
+    }
+    .modalBox{
+      width:min(980px, 96%);
+      background:#fff;
+      border-radius:18px;
+      overflow:hidden;
+      border:1px solid var(--border);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+      text-align:right;
+    }
+    .modalTop{
+      padding:12px 14px;
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      gap:10px;
+      background: #f8fafc;
+      border-bottom:1px solid var(--border);
+    }
+    .modalTitle{
+      font-weight:bold;
+      color:var(--text);
+      line-height:1.4;
+    }
+    .modalBody{
+      padding:14px;
+      display:flex;
+      justify-content:center;
+      background:#fff;
+    }
+    .modalImg{
+      max-width:100%;
+      max-height: 72vh;
+      object-fit: contain;
+      border-radius:14px;
+      border:1px solid #eef2f7;
+    }
+    .closeBtn{
+      background:#111;
+      color:#fff;
+      border:none;
+      border-radius:12px;
+      padding:10px 12px;
+      cursor:pointer;
+      font-weight:bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>🎓 أكاديمية الوعي الرقمي</h1>
+  <p>محتوى تعليمي لحمايتك على الإنترنت (صور + ملفات PDF)</p>
+</header>
+
+<div class="wrap">
+
+  <div class="topbar">
+    <div class="badge">الدور: <span id="roleText">...</span></div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-accent" onclick="goDashboard()">العودة للوحة المستخدم</button>
+      <button class="btn btn-accent" onclick="logout()">تسجيل خروج</button>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="counterRow">
+      <div class="counter">
+        📊 إجمالي المحتوى التعليمي:
+        <span id="count">20</span>
+        ملف (10 صور + 10 PDF)
+      </div>
+
+      <div class="controls">
+        <input id="search" type="text" placeholder="ابحث بالعنوان أو اسم الملف..." />
+        <select id="filter">
+          <option value="all">الكل</option>
+          <option value="img">الصور فقط</option>
+          <option value="pdf">PDF فقط</option>
+        </select>
+        <button class="btn btn-ghost" id="resetBtn">مسح البحث</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sections">
+
+    <!-- صور -->
+    <div class="panel">
+      <h2 class="sectionTitle">📸 الإنفوجرافيك التوعوي (10 صور)</h2>
+      <p class="hint">
+        اضغط على الصورة لفتحها داخل الصفحة بالحجم الكبير.
+        <br>📁 المسار: <b>assets/assets images/</b> (تم دعم المسافات بـ %20)
+      </p>
+
+      <div class="grid" id="imagesGrid"></div>
+      <div id="imagesEmpty" class="empty" style="display:none;">لا توجد نتائج مطابقة للبحث في الصور.</div>
+    </div>
+
+    <!-- PDFs -->
+    <div class="panel">
+      <h2 class="sectionTitle">📄 ملفات PDF التعليمية (10 ملفات)</h2>
+      <p class="hint">
+        اضغط “فتح PDF” ليفتح في تبويب جديد.
+        <br>📁 المسار: <b>assets/assets pdfs/</b> (تم دعم المسافات بـ %20)
+      </p>
+
+      <div class="list" id="pdfList"></div>
+      <div id="pdfEmpty" class="empty" style="display:none;">لا توجد نتائج مطابقة للبحث في ملفات PDF.</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Modal لعرض الصور -->
+<div class="modal" id="modal">
+  <div class="modalBox">
+    <div class="modalTop">
+      <div class="modalTitle" id="modalTitle">صورة</div>
+      <button class="closeBtn" id="closeModal">إغلاق ✖</button>
+    </div>
+    <div class="modalBody">
+      <img id="modalImg" class="modalImg" src="" alt="preview">
+    </div>
+  </div>
+</div>
+
+<script>
+  // ✅ حماية الصفحة
+  (function protect(){
+    const role = localStorage.getItem("role");
+    if (!role) {
+      window.location.href = "login.html";
+      return;
+    }
+    document.getElementById("roleText").innerText = (role === "admin") ? "أدمن" : "مستخدم";
+  })();
+
+  function goDashboard(){ window.location.href = "dashboard.html"; }
+  function logout(){
+    localStorage.removeItem("role");
+    window.location.href = "login.html";
+  }
+
+  // ✅ دعم مسارات فيها مسافات
+  const IMG_BASE = "assets/assets%20images/";
+  const PDF_BASE = "assets/assets%20pdfs/";
+
+  const images = [
+    {file:"img-01-password.png", title:"كلمة مرور قوية"},
+    {file:"img-02-phishing.png", title:"احذر التصيّد الإلكتروني"},
+    {file:"img-03-safe-links.png", title:"كيف تعرف الرابط الآمن"},
+    {file:"img-04-2fa.png", title:"التحقق الثنائي 2FA"},
+    {file:"img-05-social-media.png", title:"حماية حسابات التواصل الاجتماعي"},
+    {file:"img-06-fake-news.png", title:"قبل ما تشارك خبر"},
+    {file:"img-07-real-vs-fake.png", title:"خبر حقيقي أم شائعة"},
+    {file:"img-08-mobile-security.png", title:"أمان الهاتف المحمول"},
+    {file:"img-09-wifi-safety.png", title:"الأمان على الواي فاي العام"},
+    {file:"img-10-cyber-awareness.png", title:"الوعي السيبراني = أمان"}
+  ];
+
+  const pdfs = [
+    {file:"pdf-01-digital-security-guide.pdf", title:"دليل الأمان الرقمي"},
+    {file:"pdf-02-strong-passwords.pdf", title:"كلمات المرور القوية"},
+    {file:"pdf-03-phishing-defense.pdf", title:"مكافحة التصيّد الإلكتروني"},
+    {file:"pdf-04-social-media-safety.pdf", title:"حماية حسابات التواصل الاجتماعي"},
+    {file:"pdf-05-fake-news-detection.pdf", title:"كشف الشائعات والأخبار الكاذبة"},
+    {file:"pdf-06-safe-browsing.pdf", title:"التصفح الآمن"},
+    {file:"pdf-07-student-cyber-tips.pdf", title:"نصائح سيبرانية للطلاب"},
+    {file:"pdf-08-privacy-basics.pdf", title:"أساسيات الخصوصية"},
+    {file:"pdf-09-cyber-crimes-awareness.pdf", title:"توعية بالجرائم الإلكترونية"},
+    {file:"pdf-10-digital-guard-manual.pdf", title:"دليل استخدام Digital Guard"}
+  ];
+
+  const searchInput = document.getElementById("search");
+  const filterSel = document.getElementById("filter");
+  const resetBtn = document.getElementById("resetBtn");
+
+  const imagesGrid = document.getElementById("imagesGrid");
+  const pdfList = document.getElementById("pdfList");
+  const imagesEmpty = document.getElementById("imagesEmpty");
+  const pdfEmpty = document.getElementById("pdfEmpty");
+
+  // Modal
+  const modal = document.getElementById("modal");
+  const modalImg = document.getElementById("modalImg");
+  const modalTitle = document.getElementById("modalTitle");
+  const closeModal = document.getElementById("closeModal");
+
+  function openModal(title, src){
+    modalTitle.innerText = title;
+    modalImg.src = src;
+    modal.style.display = "flex";
+  }
+  function hideModal(){
+    modal.style.display = "none";
+    modalImg.src = "";
+  }
+  closeModal.addEventListener("click", hideModal);
+  modal.addEventListener("click", (e) => { if (e.target === modal) hideModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hideModal(); });
+
+  function matchesQuery(obj, q){
+    if (!q) return true;
+    const t = (obj.title || "").toLowerCase();
+    const f = (obj.file || "").toLowerCase();
+    return t.includes(q) || f.includes(q);
+  }
+
+  function render(){
+    const q = searchInput.value.trim().toLowerCase();
+    const flt = filterSel.value; // all | img | pdf
+
+    // ===== Images
+    imagesGrid.innerHTML = "";
+    let imgShown = 0;
+
+    if (flt === "all" || flt === "img"){
+      images.forEach((img) => {
+        if (!matchesQuery(img, q)) return;
+
+        imgShown++;
+        const src = IMG_BASE + img.file;
+
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <b>${img.title}</b>
+          <img class="thumb" src="${src}" alt="${img.title}">
+          <div class="missing">⚠️ الصورة غير موجودة (راجع الاسم/المسار)</div>
+          <div class="small">${img.file}</div>
+        `;
+
+        const imageEl = card.querySelector("img");
+        const missingEl = card.querySelector(".missing");
+
+        imageEl.addEventListener("click", () => openModal(img.title, src));
+
+        imageEl.addEventListener("error", () => {
+          imageEl.style.display = "none";
+          missingEl.style.display = "block";
+        });
+
+        imagesGrid.appendChild(card);
+      });
+    }
+
+    imagesEmpty.style.display = (flt === "pdf") ? "none" : (imgShown === 0 ? "block" : "none");
+
+    // ===== PDFs
+    pdfList.innerHTML = "";
+    let pdfShown = 0;
+
+    if (flt === "all" || flt === "pdf"){
+      pdfs.forEach((p) => {
+        if (!matchesQuery(p, q)) return;
+
+        pdfShown++;
+        const href = PDF_BASE + p.file;
+
+        const item = document.createElement("div");
+        item.className = "item";
+        item.innerHTML = `
+          <div>
+            <div class="pdfTitle">${p.title} <span class="tag">PDF</span></div>
+            <div class="meta">${p.file}</div>
+          </div>
+          <div style="display:flex; gap:10px; align-items:center;">
+            <a href="${href}" target="_blank" rel="noopener">
+              <button class="btn btn-brand">فتح PDF</button>
+            </a>
+          </div>
+        `;
+
+        pdfList.appendChild(item);
+      });
+    }
+
+    pdfEmpty.style.display = (flt === "img") ? "none" : (pdfShown === 0 ? "block" : "none");
+  }
+
+  searchInput.addEventListener("input", render);
+  filterSel.addEventListener("change", render);
+  resetBtn.addEventListener("click", () => {
+    searchInput.value = "";
+    filterSel.value = "all";
+    render();
+  });
+
+  render();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تسجيل الدخول - Digital Guard</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+
+<body>
+
+<!-- 🔹 Navbar -->
+<div class="nav">
+  <div class="container nav-inner">
+    <div class="brand">
+      <div class="logo">DG</div>
+      <div>
+        <h1>Digital Guard</h1>
+        <p>تسجيل الدخول</p>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="index.html">🏠 الرئيسية</a>
+      <a class="btn btn-ghost" href="academy.html">🎓 الأكاديمية</a>
+    </div>
+  </div>
+</div>
+
+<!-- 🔹 Login Form -->
+<div class="form">
+  <div class="panel">
+    <h2 style="margin-bottom:6px;">تسجيل الدخول</h2>
+    <div class="hint" style="text-align:center; margin-bottom:14px;">
+      الدخول هنا لأغراض تعليمية وعرض الصلاحيات في المسابقة
+    </div>
+
+    <!-- ✅ Quick continue -->
+    <div id="quickBox" style="display:none; margin-bottom:14px;">
+      <button class="btn btn-primary" style="width:100%; justify-content:center;" id="continueBtn">
+        متابعة
+      </button>
+      <button class="btn btn-ghost" style="width:100%; justify-content:center; margin-top:8px;" id="clearSessionBtn">
+        تسجيل خروج من الجلسة
+      </button>
+      <div class="hint" style="text-align:center; margin-top:8px;">
+        أو يمكنك تسجيل دخول بدور مختلف من الأسفل
+      </div>
+      <hr style="margin:16px 0; opacity:.2;">
+    </div>
+
+    <!-- نوع الدخول -->
+    <select id="role">
+      <option value="user">مستخدم</option>
+      <option value="admin">أدمن</option>
+    </select>
+
+    <!-- بيانات شكلية -->
+    <input class="input" id="email" type="email" placeholder="البريد الإلكتروني (للعرض فقط)">
+    <input class="input" id="password" type="password" placeholder="كلمة المرور (للعرض فقط)">
+
+    <!-- PIN للأدمن -->
+    <div style="display:none; gap:8px; align-items:center; margin-top:10px;" id="pinRow">
+      <input class="input" id="adminPin" type="password" placeholder="كود الأدمن (PIN)" style="margin:0; flex:1;">
+      <button class="btn btn-ghost" id="togglePinBtn" type="button" style="white-space:nowrap;">
+        إظهار
+      </button>
+    </div>
+
+    <button class="btn btn-dark" style="width:100%; justify-content:center; margin-top:12px;" id="loginBtn">
+      دخول
+    </button>
+
+    <div id="msg" class="msg" style="margin-top:12px;"></div>
+  </div>
+
+  <div class="footer">
+    لو اخترت "أدمن" لازم تدخل كود PIN الصحيح
+  </div>
+</div>
+
+<script>
+  // 🔐 كود الأدمن (غيره لو حابب)
+  const ADMIN_PIN = "1234";
+
+  const role = document.getElementById("role");
+  const pinRow = document.getElementById("pinRow");
+  const adminPin = document.getElementById("adminPin");
+  const togglePinBtn = document.getElementById("togglePinBtn");
+
+  const msg = document.getElementById("msg");
+  const loginBtn = document.getElementById("loginBtn");
+
+  const quickBox = document.getElementById("quickBox");
+  const continueBtn = document.getElementById("continueBtn");
+  const clearSessionBtn = document.getElementById("clearSessionBtn");
+
+  function setMsg(text, ok=false){
+    msg.style.color = ok ? "#1e7e34" : "#c0392b";
+    msg.innerText = text;
+  }
+
+  function showAdminPin(show){
+    if (show){
+      pinRow.style.display = "flex";
+      adminPin.value = "";
+      adminPin.type = "password";
+      togglePinBtn.innerText = "إظهار";
+    }else{
+      pinRow.style.display = "none";
+      adminPin.value = "";
+    }
+  }
+
+  // ✅ Quick continue if already logged in
+  (function initQuick(){
+    const saved = localStorage.getItem("role"); // user/admin
+    if (!saved) return;
+
+    quickBox.style.display = "block";
+    if (saved === "admin"){
+      continueBtn.innerText = "✅ متابعة كـ أدمن";
+      continueBtn.onclick = () => window.location.href = "admin.html";
+    }else{
+      continueBtn.innerText = "✅ متابعة كـ مستخدم";
+      continueBtn.onclick = () => window.location.href = "dashboard.html";
+    }
+
+    clearSessionBtn.onclick = () => {
+      localStorage.removeItem("role");
+      quickBox.style.display = "none";
+      setMsg("تم تسجيل الخروج من الجلسة ✅", true);
+    };
+  })();
+
+  // إظهار / إخفاء PIN حسب الدور
+  role.addEventListener("change", () => {
+    msg.innerText = "";
+    showAdminPin(role.value === "admin");
+  });
+
+  // Toggle PIN visibility
+  togglePinBtn.addEventListener("click", () => {
+    if (adminPin.type === "password"){
+      adminPin.type = "text";
+      togglePinBtn.innerText = "إخفاء";
+    }else{
+      adminPin.type = "password";
+      togglePinBtn.innerText = "إظهار";
+    }
+  });
+
+  function doLogin(){
+    msg.innerText = "";
+
+    if (role.value === "admin") {
+      const pin = (adminPin.value || "").trim();
+      if (!pin) return setMsg("❌ من فضلك أدخل كود الأدمن");
+      if (pin !== ADMIN_PIN) return setMsg("❌ كود الأدمن غير صحيح");
+
+      localStorage.setItem("role", "admin");
+      setMsg("✅ تم تسجيل دخول الأدمن بنجاح", true);
+      setTimeout(() => window.location.href = "admin.html", 450);
+
+    } else {
+      localStorage.setItem("role", "user");
+      setMsg("✅ تم تسجيل دخول المستخدم بنجاح", true);
+      setTimeout(() => window.location.href = "dashboard.html", 450);
+    }
+  }
+
+  loginBtn.addEventListener("click", doLogin);
+
+  // Enter key = login
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") doLogin();
+  });
+
+  // init role UI
+  showAdminPin(role.value === "admin");
+</script>
+
+</body>
+</html>
+
+
+
+

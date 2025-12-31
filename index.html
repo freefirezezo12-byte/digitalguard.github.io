@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Guard - الحارس الرقمي</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+
+<body>
+
+<!-- ✅ Navbar -->
+<div class="nav">
+  <div class="container nav-inner">
+    <div class="brand">
+      <div class="logo">DG</div>
+      <div>
+        <h1>Digital Guard</h1>
+        <p>درع الوعي الرقمي ضد الشائعات والروابط الضارة</p>
+      </div>
+    </div>
+
+    <div class="nav-actions">
+      <a class="btn btn-ghost" href="academy.html">🎓 الأكاديمية</a>
+      <button class="btn btn-primary" id="startBtn">🚀 ابدأ الآن</button>
+    </div>
+  </div>
+</div>
+
+<!-- ✅ Hero -->
+<section class="hero">
+  <div class="container">
+
+    <div class="hero-card">
+      <div class="hero-grid">
+        <div>
+          <h2>احمِ نفسك من الشائعات والتصيّد… قبل ما تقع ضحية</h2>
+          <p>
+            Digital Guard منصة تفاعلية تساعدك على:
+            <b>فحص الروابط</b>، <b>رصد الشائعات</b>، ورفع <b>الوعي السيبراني</b> بمحتوى تعليمي منظم.
+          </p>
+
+          <div class="badges">
+            <div class="badge">✅ قاعدة بيانات سحابية (Firebase)</div>
+            <div class="badge">⚡ تحديث لحظي Realtime</div>
+            <div class="badge">🧠 فحص روابط ذكي</div>
+            <div class="badge">📚 أكاديمية 20 ملف</div>
+          </div>
+
+          <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-primary" id="startBtn2">ابدأ الآن</button>
+            <a class="btn btn-ghost" href="dashboard.html">👤 فتح لوحة المستخدم</a>
+          </div>
+        </div>
+
+        <div>
+          <div class="card" style="background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.18); color:#fff;">
+            <h3 style="color:#fff; text-align:center;">لماذا هذا مهم؟</h3>
+            <p style="color:rgba(255,255,255,.92);">
+              مشاركة خبر كاذب أو الضغط على رابط تصيّد قد يؤدي إلى:
+              اختراق حسابات، سرقة بيانات، نشر بلبلة، ابتزاز إلكتروني.
+            </p>
+            <p style="color:rgba(255,255,255,.92); margin-top:10px;">
+              هدفنا: تحويل المستخدم من “مُعرّض للخطر” إلى “مُدرك وآمن”.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ✅ Stats (Realtime اختياري) -->
+    <div class="stats">
+      <div class="stat">
+        <div class="k">📰 عدد الأخبار</div>
+        <div class="v" id="statNews">—</div>
+      </div>
+      <div class="stat">
+        <div class="k">🔗 روابط بالقائمة السوداء</div>
+        <div class="v" id="statLinks">—</div>
+      </div>
+      <div class="stat">
+        <div class="k">🎓 ملفات الأكاديمية</div>
+        <div class="v">20+</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h3>🔍 فاحص الروابط</h3>
+        <p>يصنّف الرابط (آمن / خطر) بناءً على القائمة السوداء في قاعدة البيانات.</p>
+      </div>
+      <div class="card">
+        <h3>📰 رادار الشائعات</h3>
+        <p>يعرض الأخبار التي يضيفها الأدمن لحظيًا، مع الحالة (حقيقي / شائعة).</p>
+      </div>
+      <div class="card">
+        <h3>🎓 أكاديمية الوعي الرقمي</h3>
+        <p>مكتبة تعليمية من 20 ملف (صور + PDF) لرفع الوعي وتحقيق شرط الوسائط.</p>
+      </div>
+      <div class="card">
+        <h3>🛡️ لوحة الأدمن</h3>
+        <p>إدارة الأخبار والروابط الخطرة وإظهارها مباشرة للمستخدمين.</p>
+      </div>
+    </div>
+
+    <div class="footer">
+      © 2025 Digital Guard — مشروع توعوي للأمن السيبراني ومكافحة الشائعات
+    </div>
+
+  </div>
+</section>
+
+<script>
+  function goNext(){
+    if (localStorage.getItem("role") === "admin") {
+      window.location.href = "admin.html";
+      return;
+    }
+    if (localStorage.getItem("role") === "user") {
+      window.location.href = "dashboard.html";
+      return;
+    }
+    window.location.href = "login.html";
+  }
+
+  document.getElementById("startBtn").addEventListener("click", goNext);
+  document.getElementById("startBtn2").addEventListener("click", goNext);
+</script>
+
+<!-- ✅ Realtime stats من Firebase (اختياري) -->
+<script type="module">
+  import { db } from "./firebase.js";
+  import { collection, onSnapshot }
+    from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+  const n = document.getElementById("statNews");
+  const l = document.getElementById("statLinks");
+
+  try{
+    onSnapshot(collection(db, "news"), (snap)=>{ n.innerText = snap.size; });
+    onSnapshot(collection(db, "blacklist"), (snap)=>{ l.innerText = snap.size; });
+  }catch(e){
+    n.innerText = "—";
+    l.innerText = "—";
+  }
+</script>
+
+</body>
+</html>
+
+

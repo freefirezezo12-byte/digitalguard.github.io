@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>لوحة تحكم الأدمن - Digital Guard</title>
+
+  <style>
+    :root{
+      --bg:#f4f6f8;
+      --card:#ffffff;
+      --text:#0b3c5d;
+      --muted:#6b7280;
+      --brand:#0b3c5d;
+      --accent:#ff9800;
+      --border:#e5e7eb;
+      --soft:#fafafa;
+      --danger:#c0392b;
+      --ok:#1e7e34;
+      --warn:#8a6d3b;
+    }
+
+    *{ box-sizing:border-box; }
+
+    body{
+      font-family: Arial, sans-serif;
+      direction: rtl;
+      background: var(--bg);
+      margin:0;
+      color:#111;
+      text-align:center;
+    }
+
+    header{
+      background: linear-gradient(135deg, #0b3c5d, #0a3d62);
+      color:#fff;
+      padding:18px;
+      position: sticky;
+      top:0;
+      z-index:5;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    header h1{ margin:0; font-size: 20px; }
+
+    .topbar{
+      width:min(1100px, 92%);
+      margin: 14px auto 0;
+      display:flex;
+      justify-content: space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      color:#0b3c5d;
+    }
+
+    .badge{
+      display:inline-block;
+      padding:8px 12px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid var(--border);
+      font-weight:bold;
+      color:var(--text);
+    }
+
+    .btn{
+      padding:10px 14px;
+      border:none;
+      cursor:pointer;
+      border-radius:12px;
+      font-weight:bold;
+      transition: .15s;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+    .btn:hover{ transform: translateY(-1px); opacity:.98; }
+    .btn:active{ transform: translateY(0px); opacity:.95; }
+
+    .btn-accent{ background: var(--accent); color:#111; }
+    .btn-brand{ background: var(--brand); color:#fff; }
+    .btn-ghost{
+      background:#fff;
+      color:var(--text);
+      border:1px solid var(--border);
+      box-shadow:none;
+    }
+    .btn-danger{ background: var(--danger); color:#fff; }
+
+    .container{
+      width:min(1100px, 92%);
+      margin: 18px auto 28px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+    }
+
+    @media (max-width: 900px){
+      .container{ grid-template-columns: 1fr; }
+    }
+
+    .card{
+      background: var(--card);
+      border:1px solid var(--border);
+      border-radius:16px;
+      padding:18px;
+      text-align:right;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.06);
+    }
+
+    .card h2{
+      margin:0 0 6px;
+      text-align:center;
+      color:var(--text);
+      font-size:18px;
+    }
+
+    .hint{
+      margin:0 0 12px;
+      text-align:center;
+      color:var(--muted);
+      font-size: 13px;
+      line-height:1.6;
+    }
+
+    input, select{
+      width:100%;
+      padding:12px;
+      margin-top:10px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      outline:none;
+      font-size: 14px;
+      background:#fff;
+    }
+    input:focus, select:focus{
+      border-color:#cbd5e1;
+      box-shadow: 0 0 0 4px rgba(255,152,0,0.15);
+    }
+
+    .msg{
+      margin-top:12px;
+      text-align:center;
+      font-weight:bold;
+      min-height: 22px;
+    }
+
+    /* Lists */
+    .lists{
+      width:min(1100px, 92%);
+      margin: 0 auto 34px;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:16px;
+    }
+    @media (max-width: 900px){
+      .lists{ grid-template-columns:1fr; }
+    }
+
+    .listHead{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-bottom: 10px;
+    }
+
+    .pill{
+      display:inline-block;
+      padding:7px 10px;
+      border-radius:999px;
+      font-size:13px;
+      font-weight:bold;
+      background:#eef3f7;
+      color:var(--text);
+      border:1px solid #e6edf4;
+    }
+
+    .search{
+      width: 260px;
+      max-width: 100%;
+      padding:12px;
+      border:1px solid var(--border);
+      border-radius:12px;
+      outline:none;
+      background:#fff;
+    }
+
+    .items{
+      margin-top: 10px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .item{
+      background: var(--soft);
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:12px;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+
+    .itemTitle{
+      font-weight:bold;
+      color:var(--text);
+      line-height:1.5;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:13px;
+      margin-top:6px;
+      line-height:1.7;
+      word-break: break-word;
+    }
+
+    .tag{
+      display:inline-block;
+      padding:5px 10px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:bold;
+      margin-top:8px;
+    }
+    .tagRed{ background:#ffe5e2; color:var(--danger); }
+    .tagGreen{ background:#e6f7ea; color:var(--ok); }
+
+    .empty{
+      text-align:center;
+      padding:18px;
+      color:var(--muted);
+      background:#fff;
+      border:1px dashed #d1d5db;
+      border-radius:14px;
+      margin-top:10px;
+    }
+
+    .warn{
+      text-align:center;
+      color:var(--danger);
+      font-weight:bold;
+      margin-top:10px;
+    }
+
+    /* Toast */
+    .toast{
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      margin:auto;
+      width:min(520px, calc(100% - 36px));
+      background:#111827;
+      color:#fff;
+      padding:12px 14px;
+      border-radius:14px;
+      display:none;
+      z-index: 99;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+      text-align:center;
+      line-height:1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>لوحة تحكم الأدمن — Digital Guard</h1>
+  </header>
+
+  <div class="topbar">
+    <div class="badge">الدور: أدمن ✅</div>
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn btn-accent" id="goDashboard">لوحة المستخدم</button>
+      <button class="btn btn-accent" id="logoutBtn">تسجيل خروج</button>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- ✅ إضافة خبر -->
+    <div class="card">
+      <h2>📰 إضافة خبر جديد</h2>
+      <p class="hint">الخبر هيظهر عند المستخدم في “رادار الشائعات” مباشرة (Realtime)</p>
+
+      <input type="text" id="newsTitle" placeholder="عنوان الخبر" />
+
+      <select id="newsStatus">
+        <option value="حقيقي">خبر حقيقي</option>
+        <option value="شائعة">خبر شائعة</option>
+      </select>
+
+      <button class="btn btn-brand" style="width:100%; margin-top:12px;" id="addNewsBtn">إضافة الخبر</button>
+      <div class="msg" id="newsMsg"></div>
+    </div>
+
+    <!-- ✅ إضافة رابط خطر -->
+    <div class="card">
+      <h2>🔗 إضافة رابط خطر</h2>
+      <p class="hint">أي دومين تضيفه هنا هيتعتبر “خطر” في فاحص الروابط عند المستخدم</p>
+
+      <input type="text" id="badLink" placeholder="مثال: bad-site.com أو https://bad-site.com/path" />
+
+      <select id="linkReason">
+        <option value="تصيّد (Phishing)">تصيّد (Phishing)</option>
+        <option value="فيروسات / Malware">فيروسات / Malware</option>
+        <option value="نصب / Scam">نصب / Scam</option>
+        <option value="غير ذلك">غير ذلك</option>
+      </select>
+
+      <button class="btn btn-brand" style="width:100%; margin-top:12px;" id="addLinkBtn">إضافة الرابط</button>
+      <div class="msg" id="linkMsg"></div>
+    </div>
+
+  </div>
+
+  <!-- ✅ القوائم -->
+  <div class="lists">
+
+    <!-- أخبار -->
+    <div class="card">
+      <div class="listHead">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="pill">📰 الأخبار (Realtime)</span>
+          <span class="pill">العدد: <span id="newsCount">0</span></span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <input class="search" id="newsSearch" placeholder="بحث في الأخبار..." />
+          <button class="btn btn-danger" id="deleteAllNews">حذف كل الأخبار</button>
+        </div>
+      </div>
+
+      <div id="newsList" class="items"></div>
+      <div id="newsEmpty" class="empty" style="display:none;">لا توجد أخبار حالياً.</div>
+      <div id="newsWarn" class="warn" style="display:none;"></div>
+    </div>
+
+    <!-- روابط -->
+    <div class="card">
+      <div class="listHead">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="pill">🔗 الروابط الخطرة (Realtime)</span>
+          <span class="pill">العدد: <span id="linksCount">0</span></span>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <input class="search" id="linksSearch" placeholder="بحث في الروابط..." />
+          <button class="btn btn-danger" id="deleteAllLinks">حذف كل الروابط</button>
+        </div>
+      </div>
+
+      <div id="linksList" class="items"></div>
+      <div id="linksEmpty" class="empty" style="display:none;">لا توجد روابط خطرة حالياً.</div>
+      <div id="linksWarn" class="warn" style="display:none;"></div>
+    </div>
+
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ✅ حماية الأدمن
+    (function protectAdmin(){
+      const role = localStorage.getItem("role");
+      if (role !== "admin") window.location.href = "login.html";
+    })();
+
+    document.getElementById("goDashboard").addEventListener("click", () => {
+      window.location.href = "dashboard.html";
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem("role");
+      window.location.href = "login.html";
+    });
+  </script>
+
+  <script type="module">
+    import { db } from "./firebase.js";
+    import {
+      collection,
+      addDoc,
+      serverTimestamp,
+      onSnapshot,
+      query,
+      orderBy,
+      deleteDoc,
+      doc,
+      getDocs,
+      writeBatch
+    } from "https://www.gstatic.com/firebasejs/12.7.0/firebase-firestore.js";
+
+    // ========= Toast =========
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(text, ok=true){
+      toast.style.display = "block";
+      toast.style.background = ok ? "#111827" : "#7f1d1d";
+      toast.innerText = text;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.style.display = "none"; }, 2500);
+    }
+
+    // ========= Helpers =========
+    function safeText(t){ return (t ?? "").toString().trim(); }
+
+    function setMsg(el, text, ok=true){
+      el.style.color = ok ? "green" : "red";
+      el.innerText = text;
+    }
+
+    // ✅ Normalize to host (important for dashboard smart checker)
+    function normalizeHost(input){
+      if (!input) return "";
+      let u = input.trim().toLowerCase();
+      if (!u.startsWith("http://") && !u.startsWith("https://")) u = "https://" + u;
+
+      try{
+        const urlObj = new URL(u);
+        let host = (urlObj.hostname || "").toLowerCase();
+        host = host.replace(/^www\./, "");
+        return host;
+      }catch(e){
+        let x = input.trim().toLowerCase();
+        x = x.replace(/^https?:\/\//, "");
+        x = x.replace(/^www\./, "");
+        x = x.split("/")[0];
+        return x;
+      }
+    }
+
+    // ========= Add News =========
+    const newsMsg = document.getElementById("newsMsg");
+    document.getElementById("addNewsBtn").addEventListener("click", async () => {
+      const title = safeText(document.getElementById("newsTitle").value);
+      const status = safeText(document.getElementById("newsStatus").value);
+
+      if (!title) return setMsg(newsMsg, "❌ اكتب عنوان الخبر", false);
+
+      try{
+        await addDoc(collection(db, "news"), {
+          title,
+          status,
+          titleLower: title.toLowerCase(),
+          createdAt: serverTimestamp()
+        });
+
+        setMsg(newsMsg, "✅ تم إضافة الخبر بنجاح", true);
+        showToast("✅ تم إضافة الخبر", true);
+        document.getElementById("newsTitle").value = "";
+      }catch(e){
+        console.error(e);
+        setMsg(newsMsg, "❌ حصل خطأ أثناء إضافة الخبر", false);
+        showToast("❌ خطأ أثناء إضافة الخبر", false);
+      }
+    });
+
+    // ========= Add Bad Link =========
+    const linkMsg = document.getElementById("linkMsg");
+    document.getElementById("addLinkBtn").addEventListener("click", async () => {
+      const link = safeText(document.getElementById("badLink").value);
+      const reason = safeText(document.getElementById("linkReason").value);
+
+      if (!link) return setMsg(linkMsg, "❌ اكتب الرابط", false);
+
+      const hostNormalized = normalizeHost(link);
+      if (!hostNormalized) return setMsg(linkMsg, "❌ الرابط غير واضح.. اكتب الدومين بشكل صحيح", false);
+
+      try{
+        await addDoc(collection(db, "blacklist"), {
+          link,
+          reason,
+          hostNormalized,
+          createdAt: serverTimestamp()
+        });
+
+        setMsg(linkMsg, "✅ تم إضافة الرابط الخطر بنجاح", true);
+        showToast("✅ تم إضافة الرابط للقائمة السوداء", true);
+        document.getElementById("badLink").value = "";
+      }catch(e){
+        console.error(e);
+        setMsg(linkMsg, "❌ حصل خطأ أثناء إضافة الرابط", false);
+        showToast("❌ خطأ أثناء إضافة الرابط", false);
+      }
+    });
+
+    // ========= Realtime Lists =========
+    const newsList = document.getElementById("newsList");
+    const newsEmpty = document.getElementById("newsEmpty");
+    const newsCount = document.getElementById("newsCount");
+    const newsWarn  = document.getElementById("newsWarn");
+    const newsSearch = document.getElementById("newsSearch");
+
+    const linksList = document.getElementById("linksList");
+    const linksEmpty = document.getElementById("linksEmpty");
+    const linksCount = document.getElementById("linksCount");
+    const linksWarn  = document.getElementById("linksWarn");
+    const linksSearch = document.getElementById("linksSearch");
+
+    let newsCache = [];
+    let linksCache = [];
+
+    function renderNews(){
+      const q = safeText(newsSearch.value).toLowerCase();
+      const filtered = newsCache.filter(n =>
+        n.title.toLowerCase().includes(q) || n.status.toLowerCase().includes(q)
+      );
+
+      newsCount.innerText = String(newsCache.length);
+      newsList.innerHTML = "";
+      newsEmpty.style.display = (newsCache.length === 0) ? "block" : "none";
+
+      if (filtered.length === 0 && newsCache.length > 0){
+        newsWarn.style.display = "block";
+        newsWarn.innerText = "لا توجد نتائج مطابقة للبحث.";
+      } else {
+        newsWarn.style.display = "none";
+        newsWarn.innerText = "";
+      }
+
+      filtered.forEach(n => {
+        const tagClass = (n.status === "شائعة") ? "tagRed" : "tagGreen";
+
+        const card = document.createElement("div");
+        card.className = "item";
+        card.innerHTML = `
+          <div style="flex:1; min-width:220px;">
+            <div class="itemTitle">${n.title}</div>
+            <div class="meta">
+              <span class="tag ${tagClass}">${n.status}</span>
+              <div style="margin-top:6px;">id: <b>${n.id}</b></div>
+            </div>
+          </div>
+          <button class="btn btn-danger" data-id="${n.id}" data-type="news" style="white-space:nowrap;">حذف</button>
+        `;
+        newsList.appendChild(card);
+      });
+    }
+
+    function renderLinks(){
+      const q = safeText(linksSearch.value).toLowerCase();
+      const filtered = linksCache.filter(l =>
+        (l.link || "").toLowerCase().includes(q) ||
+        (l.reason || "").toLowerCase().includes(q) ||
+        (l.hostNormalized || "").toLowerCase().includes(q)
+      );
+
+      linksCount.innerText = String(linksCache.length);
+      linksList.innerHTML = "";
+      linksEmpty.style.display = (linksCache.length === 0) ? "block" : "none";
+
+      if (filtered.length === 0 && linksCache.length > 0){
+        linksWarn.style.display = "block";
+        linksWarn.innerText = "لا توجد نتائج مطابقة للبحث.";
+      } else {
+        linksWarn.style.display = "none";
+        linksWarn.innerText = "";
+      }
+
+      filtered.forEach(l => {
+        const card = document.createElement("div");
+        card.className = "item";
+        card.innerHTML = `
+          <div style="flex:1; min-width:220px;">
+            <div class="itemTitle">${l.hostNormalized || l.link || "(بدون رابط)"}</div>
+            <div class="meta">
+              <div>الرابط: ${l.link || "-"}</div>
+              <div>السبب: <b>${l.reason || "غير معروف"}</b></div>
+              <div>hostNormalized: <b>${l.hostNormalized || "-"}</b></div>
+              <div style="margin-top:6px;">id: <b>${l.id}</b></div>
+            </div>
+          </div>
+          <button class="btn btn-danger" data-id="${l.id}" data-type="blacklist" style="white-space:nowrap;">حذف</button>
+        `;
+        linksList.appendChild(card);
+      });
+    }
+
+    newsSearch.addEventListener("input", renderNews);
+    linksSearch.addEventListener("input", renderLinks);
+
+    // realtime: news
+    const newsQ = query(collection(db, "news"), orderBy("createdAt", "desc"));
+    onSnapshot(newsQ, (snap) => {
+      newsCache = [];
+      snap.forEach(d => {
+        const data = d.data() || {};
+        newsCache.push({
+          id: d.id,
+          title: safeText(data.title) || "(بدون عنوان)",
+          status: safeText(data.status) || "(بدون حالة)"
+        });
+      });
+      renderNews();
+    }, (err) => {
+      console.error(err);
+      newsWarn.style.display = "block";
+      newsWarn.innerText = "❌ خطأ في تحميل الأخبار: " + err.message;
+    });
+
+    // realtime: blacklist
+    const linksQ = query(collection(db, "blacklist"), orderBy("createdAt", "desc"));
+    onSnapshot(linksQ, (snap) => {
+      linksCache = [];
+      snap.forEach(d => {
+        const data = d.data() || {};
+        linksCache.push({
+          id: d.id,
+          link: safeText(data.link),
+          reason: safeText(data.reason),
+          hostNormalized: safeText(data.hostNormalized)
+        });
+      });
+      renderLinks();
+    }, (err) => {
+      console.error(err);
+      linksWarn.style.display = "block";
+      linksWarn.innerText = "❌ خطأ في تحميل الروابط: " + err.message;
+    });
+
+    // ========= Delete Single =========
+    document.addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-id][data-type]");
+      if (!btn) return;
+
+      const id = btn.getAttribute("data-id");
+      const type = btn.getAttribute("data-type"); // news | blacklist
+
+      const ok = confirm("تأكيد الحذف؟");
+      if (!ok) return;
+
+      try{
+        await deleteDoc(doc(db, type, id));
+        showToast("✅ تم الحذف", true);
+      }catch(err){
+        console.error(err);
+        alert("❌ فشل الحذف: " + err.message);
+      }
+    });
+
+    // ========= Delete All (Batch) =========
+    async function deleteAllFromCollection(colName){
+      const ok = confirm("⚠️ أنت متأكد إنك عايز تحذف الكل؟ ده مش هينفع يتراجع.");
+      if (!ok) return;
+
+      try{
+        const snap = await getDocs(collection(db, colName));
+        if (snap.empty){
+          showToast("لا يوجد عناصر للحذف.", false);
+          return;
+        }
+
+        const batch = writeBatch(db);
+        let count = 0;
+
+        snap.forEach((d) => {
+          batch.delete(doc(db, colName, d.id));
+          count++;
+        });
+
+        await batch.commit();
+        showToast("✅ تم حذف " + count + " عنصر", true);
+      }catch(err){
+        console.error(err);
+        alert("❌ فشل حذف الكل: " + err.message);
+      }
+    }
+
+    document.getElementById("deleteAllNews").addEventListener("click", () => deleteAllFromCollection("news"));
+    document.getElementById("deleteAllLinks").addEventListener("click", () => deleteAllFromCollection("blacklist"));
+  </script>
+
+</body>
+</html>
